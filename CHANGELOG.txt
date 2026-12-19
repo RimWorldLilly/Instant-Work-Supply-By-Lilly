@@ -1,3 +1,6 @@
+v1.2.27
+- [문서] About.xml의 modVersion을 누적 커밋 수 규칙에 맞춰 1.2.27로 갱신
+
 v1.2.0
 
 - Added separate target-scope toggles for player-faction, other-faction and factionless pawns.

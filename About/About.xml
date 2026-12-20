@@ -3,29 +3,45 @@
   <name>Super Blink</name>
   <author>Lilly</author>
   <packageId>lilly.instantworksupply</packageId>
-  <supportedVersions>
-    <li>1.7</li>
-  </supportedVersions>
+  <url>https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly</url>
+  <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
-    <li>
-      <packageId>brrainz.harmony</packageId>
-      <displayName>Harmony</displayName>
-      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-    </li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
   </modDependencies>
-  <loadAfter>
-    <li>brrainz.harmony</li>
-  </loadAfter>
-  <description>Super Blink makes pawns and eligible work materials move instantly while preserving RimWorld's vanilla work and reservation logic. Reserved pickup travel is skipped through normal instant-toil completion without re-entering the job driver.
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>[한국어]
+Super Blink는 RimWorld 1.7에서 Pawn의 바닐라 작업·예약·물건 집기 로직을 유지하면서 Pawn의 이동 시간을 순간이동으로 대체하는 모드입니다. 작업 재료를 다른 위치로 순간이동시키는 방식이 아니라, Pawn이 바닐라 방식으로 물건을 실제로 집은 다음 이동만 순간이동합니다.
 
-When a pawn has reserved a haulable item for its current job, it skips the trip to the item. At pickup, the item teleports to the pawn and is collected by the vanilla carry toil. Pawns also teleport to the end of vanilla paths that are at least five cells away, including while carrying materials to a work target. The original job then places the materials as usual.
+[주요 기능]
+• 예약된 물건까지 이동 생략: Pawn이 현재 작업에 필요한 운반 가능 물건을 바닐라 방식으로 예약하면, 물건까지 걸어가는 goto toil을 바닐라 Instant toil 완료 흐름으로 마칩니다.
+• 정상 집기 후 순간이동: 바닐라 carry toil이 물건을 실제로 집는 동작을 먼저 수행합니다. Pawn이 물건을 들고 있는 것이 확인된 뒤에만 Pawn을 물건이 있던 셀로 순간이동시킵니다. 물건 자체는 순간이동하지 않습니다.
+• 장거리 경로 순간이동: Pawn_PathFollower를 사용하는 바닐라 경로가 5칸 이상이면 경로의 끝점으로 Pawn을 순간이동시킵니다. 재료를 든 채 작업 대상으로 이동할 때도 적용됩니다.
+• 세력별 적용 범위: 모드 설정에서 플레이어 세력 Pawn, 다른 세력 Pawn, 소속 세력이 없는 Pawn의 적용 여부를 각각 설정합니다. 기본값은 플레이어 세력만 켜짐이며 나머지는 꺼짐입니다.
 
-Vanilla still chooses and reserves materials. Forbidden items and items reserved by another pawn are not taken, and vanilla reachability rules are not bypassed. The target scope is configurable in mod settings: player-faction pawns are enabled by default, while other-faction and factionless pawns are disabled by default. Teleporting general pawn movement removes normal travel time and may bypass movement-related interactions. Movement systems that do not use Pawn_PathFollower are not affected.
+[바닐라 동작 보존]
+• 물건 선택, 예약, 도달 가능성 검사는 바닐라가 수행합니다.
+• 금지된 물건이나 다른 Pawn이 예약한 물건은 가져오지 않습니다.
+• 물건을 집고 작업 대상에 재료를 놓는 작업 단계는 바닐라 JobDriver 흐름을 유지합니다.
+• goto toil의 초기화 과정에서 JobDriver를 재진입시키지 않고 정상적인 Instant toil 완료 흐름을 사용해 같은 틱에 작업 드라이버가 재귀적으로 시작되는 문제를 방지합니다.
 
-Super Blink은 림월드의 기본 작업 및 예약 방식을 유지하면서 림과 작업 재료를 순간이동시킵니다.
+[주의 및 제한]
+• 일반 이동 시간을 없애므로 이동 중 발생하는 일부 상호작용이나 이동 관련 이벤트가 생략될 수 있습니다.
+• Pawn_PathFollower를 사용하지 않는 별도 이동 시스템에는 적용되지 않습니다.
+• Harmony가 필요합니다.
 
-현재 작업을 위해 림이 운반 가능한 물건을 예약하면, goto toil을 바닐라의 Instant toil 완료 흐름으로 끝내 해당 물건까지 걷는 과정을 생략합니다. toil의 초기화 작업 안에서 JobDriver를 재진입시키지 않아 동일 틱의 재귀적인 작업 재시작을 방지합니다. 집기 단계에서 물건이 림의 위치로 순간이동하고, 바닐라 운반 로직으로 집힙니다. 림은 5칸 이상 떨어진 바닐라 이동 경로의 목적지로 순간이동하며, 재료를 든 채 작업 대상으로 이동할 때도 적용됩니다. 재료를 놓는 동작은 기존 작업 로직을 따릅니다.
+[English]
+Super Blink makes pawns move instantly while preserving RimWorld's vanilla job, reservation, and pickup logic. It teleports the pawn, not the item being hauled.
 
-물건의 선택과 예약은 바닐라가 처리합니다. 금지된 물건이나 다른 림이 예약한 물건은 가져오지 않으며, 바닐라의 도달 가능성 검사도 우회하지 않습니다. 적용 대상은 모드 설정에서 선택할 수 있습니다. 기본값은 플레이어 세력 폰만 활성화되며, 다른 세력 및 소속 세력이 없는 폰은 비활성화됩니다. 일반 이동에 순간이동을 적용하면 이동 시간이 사라지고 이동 중 상호작용이 생략될 수 있습니다. Pawn_PathFollower를 사용하지 않는 이동 방식에는 적용되지 않습니다.</description>
-  <modVersion>1.2.27</modVersion>
+[Features]
+• When a pawn reserves a haulable item for its current job, the mod completes the goto toil through the vanilla instant-toil flow and skips the walking trip.
+• The vanilla carry toil still picks up the item. Only after the pawn is confirmed to be carrying it does the pawn teleport to the item's former cell. The item itself is never teleported.
+• Pawns also teleport to the end of vanilla Pawn_PathFollower paths that are at least five cells long, including paths taken while carrying materials to a work target.
+• Mod Settings provide separate target toggles for player-faction, other-faction, and factionless pawns. Player-faction pawns are enabled by default; the other two groups are disabled by default.
+
+Vanilla still chooses and reserves materials, checks reachability, performs pickup, and places materials at the work target. Forbidden items and items reserved by another pawn are not taken. The mod avoids re-entering the JobDriver from inside a toil init action by using the normal instant-toil completion path.
+
+Instant movement removes travel time and can skip interactions or events that would normally occur while walking. Movement systems that do not use Pawn_PathFollower are not affected. Harmony is required.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.29</modVersion>
 </ModMetaData>

@@ -4,6 +4,7 @@
   <author>Lilly</author>
   <packageId>lilly.instantworksupply</packageId>
   <url>https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly</url>
+  <modIconPath>Lilly_64</modIconPath>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
@@ -43,5 +44,5 @@ Vanilla still chooses and reserves materials, checks reachability, performs pick
 Instant movement removes travel time and can skip interactions or events that would normally occur while walking. Movement systems that do not use Pawn_PathFollower are not affected. Harmony is required.
 
 More details &amp; source code: https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.29</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.30</modVersion>
 </ModMetaData>

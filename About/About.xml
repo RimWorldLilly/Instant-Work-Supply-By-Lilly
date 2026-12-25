@@ -43,6 +43,16 @@ Vanilla still chooses and reserves materials, checks reachability, performs pick
 
 Instant movement removes travel time and can skip interactions or events that would normally occur while walking. Movement systems that do not use Pawn_PathFollower are not affected. Harmony is required.
 
+[저작권 및 라이선스]
+저작권자: Copyright (C) 2026 Lilly
+라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
+라이선스 전문: https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly/blob/main/LICENSE
+
+[Copyright &amp; License]
+Copyright holder: Copyright (C) 2026 Lilly
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+Full license text: https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly/blob/main/LICENSE
+
 More details &amp; source code: https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.30</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.31</modVersion>
 </ModMetaData>

@@ -11,48 +11,38 @@
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li></loadAfter>
   <description>[한국어]
-Super Blink는 RimWorld 1.7에서 Pawn의 바닐라 작업·예약·물건 집기 로직을 유지하면서 Pawn의 이동 시간을 순간이동으로 대체하는 모드입니다. 작업 재료를 다른 위치로 순간이동시키는 방식이 아니라, Pawn이 바닐라 방식으로 물건을 실제로 집은 다음 이동만 순간이동합니다.
+Super Blink은 바닐라 작업·예약·물건 집기 방식을 유지하면서 Pawn의 이동만 순간이동으로 대체합니다. 운반 물건은 바닐라 방식으로 예약하고 실제로 집은 뒤에만 Pawn을 이동시키며, 물건 자체는 순간이동하지 않습니다.
 
-[주요 기능]
-• 예약된 물건까지 이동 생략: Pawn이 현재 작업에 필요한 운반 가능 물건을 바닐라 방식으로 예약하면, 물건까지 걸어가는 goto toil을 바닐라 Instant toil 완료 흐름으로 마칩니다.
-• 정상 집기 후 순간이동: 바닐라 carry toil이 물건을 실제로 집는 동작을 먼저 수행합니다. Pawn이 물건을 들고 있는 것이 확인된 뒤에만 Pawn을 물건이 있던 셀로 순간이동시킵니다. 물건 자체는 순간이동하지 않습니다.
-• 장거리 경로 순간이동: Pawn_PathFollower를 사용하는 바닐라 경로가 5칸 이상이면 경로의 끝점으로 Pawn을 순간이동시킵니다. 재료를 든 채 작업 대상으로 이동할 때도 적용됩니다.
-• 세력별 적용 범위: 모드 설정에서 플레이어 세력 Pawn, 다른 세력 Pawn, 소속 세력이 없는 Pawn의 적용 여부를 각각 설정합니다. 기본값은 플레이어 세력만 켜짐이며 나머지는 꺼짐입니다.
+[사용 방법 및 설정]
+1. 옵션 > 모드 설정 > **Super Blink**를 엽니다.
+2. 플레이어 세력 Pawn, 다른 세력 Pawn, 소속 세력이 없는 Pawn에 대한 적용 여부를 각각 선택합니다. 기본값은 플레이어 세력만 켜져 있고 나머지는 꺼져 있습니다.
+3. 설정을 저장하면 이후 작업 이동과 5칸 이상인 바닐라 경로에서 자동으로 적용됩니다. 일반적인 작업·운반 명령을 평소처럼 지정하면 됩니다.
 
-[바닐라 동작 보존]
-• 물건 선택, 예약, 도달 가능성 검사는 바닐라가 수행합니다.
-• 금지된 물건이나 다른 Pawn이 예약한 물건은 가져오지 않습니다.
-• 물건을 집고 작업 대상에 재료를 놓는 작업 단계는 바닐라 JobDriver 흐름을 유지합니다.
-• goto toil의 초기화 과정에서 JobDriver를 재진입시키지 않고 정상적인 Instant toil 완료 흐름을 사용해 같은 틱에 작업 드라이버가 재귀적으로 시작되는 문제를 방지합니다.
-
-[주의 및 제한]
-• 일반 이동 시간을 없애므로 이동 중 발생하는 일부 상호작용이나 이동 관련 이벤트가 생략될 수 있습니다.
-• Pawn_PathFollower를 사용하지 않는 별도 이동 시스템에는 적용되지 않습니다.
-• Harmony가 필요합니다.
+[적용 범위 및 주의]
+물건 선택, 예약, 도달 가능성 검사와 집기·재료 배치는 바닐라가 수행합니다. 금지된 물건이나 다른 Pawn이 예약한 물건은 가져오지 않습니다. 순간이동으로 이동 시간이 사라지므로 이동 중 발생하는 일부 상호작용이나 이동 이벤트가 생략될 수 있으며, Pawn_PathFollower를 사용하지 않는 별도 이동 시스템은 대상이 아닙니다. Harmony가 필요합니다.
 
 [English]
-Super Blink makes pawns move instantly while preserving RimWorld's vanilla job, reservation, and pickup logic. It teleports the pawn, not the item being hauled.
+Super Blink preserves vanilla work, reservation, and item-pickup logic while replacing pawn travel with instant movement. Items are still reserved and picked up normally; only the pawn moves, and only after the pickup succeeds.
 
-[Features]
-• When a pawn reserves a haulable item for its current job, the mod completes the goto toil through the vanilla instant-toil flow and skips the walking trip.
-• The vanilla carry toil still picks up the item. Only after the pawn is confirmed to be carrying it does the pawn teleport to the item's former cell. The item itself is never teleported.
-• Pawns also teleport to the end of vanilla Pawn_PathFollower paths that are at least five cells long, including paths taken while carrying materials to a work target.
-• Mod Settings provide separate target toggles for player-faction, other-faction, and factionless pawns. Player-faction pawns are enabled by default; the other two groups are disabled by default.
+[How to use and configure]
+1. Open **Options > Mod Settings > Super Blink**.
+2. Choose whether the effect applies to player-faction pawns, pawns from other factions, and pawns with no faction. By default, only player-faction pawns are enabled.
+3. Save the settings. The effect is then applied automatically to eligible job travel and vanilla paths of at least five cells. Continue assigning normal work and hauling orders.
 
-Vanilla still chooses and reserves materials, checks reachability, performs pickup, and places materials at the work target. Forbidden items and items reserved by another pawn are not taken. The mod avoids re-entering the JobDriver from inside a toil init action by using the normal instant-toil completion path.
+[Scope and cautions]
+Vanilla still selects and reserves items, checks reachability, picks them up, and places materials. Forbidden items and items reserved by another pawn are not taken. Teleporting removes travel time and may skip some movement-related interactions or events. Movement systems that do not use Pawn_PathFollower are not affected. Harmony is required.
 
-Instant movement removes travel time and can skip interactions or events that would normally occur while walking. Movement systems that do not use Pawn_PathFollower are not affected. Harmony is required.
+[More details]
+https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly#readme
 
 [저작권 및 라이선스]
 저작권자: Copyright (C) 2026 Lilly
 라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
 라이선스 전문: https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly/blob/main/LICENSE
 
-[Copyright &amp; License]
+[Copyright and License]
 Copyright holder: Copyright (C) 2026 Lilly
 License: GNU General Public License v3.0 only (GPL-3.0-only)
-Full license text: https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly/blob/main/LICENSE
-
-More details &amp; source code: https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.31</modVersion>
+Full license text: https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly/blob/main/LICENSE</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.32</modVersion>
 </ModMetaData>

@@ -22,10 +22,12 @@ namespace Lilly.InstantWorkSupply
     public sealed class InstantWorkSupplyMod : Mod
     {
         internal static InstantWorkSupplySettings CurrentSettings { get; private set; }
+        private string minimumTeleportDistanceBuffer = string.Empty;
 
         public InstantWorkSupplyMod(ModContentPack content) : base(content)
         {
             CurrentSettings = GetSettings<InstantWorkSupplySettings>();
+            minimumTeleportDistanceBuffer = CurrentSettings.MinimumTeleportDistanceTiles.ToString("0.##");
         }
 
         public override string SettingsCategory()
@@ -58,6 +60,28 @@ namespace Lilly.InstantWorkSupply
                 "Factionless pawns / 소속 세력이 없는 폰",
                 ref affectFactionlessPawns,
                 "Pawns that do not belong to any faction, including wild animals.");
+
+            listing.GapLine();
+            listing.Label("Minimum teleport distance / 순간 이동 최소 거리: " +
+                settings.MinimumTeleportDistanceTiles.ToString("0.##") + " tiles / 칸");
+            Rect distanceRow = listing.GetRect(30f);
+            Rect distanceSlider = new Rect(distanceRow.x, distanceRow.y,
+                distanceRow.width * 0.68f, distanceRow.height);
+            Rect distanceInput = new Rect(distanceSlider.xMax + 8f, distanceRow.y,
+                distanceRow.width - distanceSlider.width - 8f, distanceRow.height);
+            float previousDistance = settings.MinimumTeleportDistanceTiles;
+            settings.MinimumTeleportDistanceTiles = Widgets.HorizontalSlider(
+                distanceSlider, settings.MinimumTeleportDistanceTiles, 1f, 100f, false, null, null, null, 0.1f);
+            if (!Mathf.Approximately(previousDistance, settings.MinimumTeleportDistanceTiles))
+                minimumTeleportDistanceBuffer = settings.MinimumTeleportDistanceTiles.ToString("0.##");
+            Widgets.TextFieldNumeric<float>(
+                distanceInput,
+                ref settings.MinimumTeleportDistanceTiles,
+                ref minimumTeleportDistanceBuffer,
+                1f,
+                100f);
+            settings.MinimumTeleportDistanceTiles = Mathf.Clamp(
+                settings.MinimumTeleportDistanceTiles, 1f, 100f);
             listing.End();
 
             settings.AffectPlayerFactionPawns = affectPlayerFactionPawns;
@@ -71,6 +95,7 @@ namespace Lilly.InstantWorkSupply
         public bool AffectPlayerFactionPawns = true;
         public bool AffectOtherFactionPawns = false;
         public bool AffectFactionlessPawns = false;
+        public float MinimumTeleportDistanceTiles = 5f;
 
         public override void ExposeData()
         {
@@ -78,6 +103,9 @@ namespace Lilly.InstantWorkSupply
             Scribe_Values.Look(ref AffectPlayerFactionPawns, "affectPlayerFactionPawns", true);
             Scribe_Values.Look(ref AffectOtherFactionPawns, "affectOtherFactionPawns", false);
             Scribe_Values.Look(ref AffectFactionlessPawns, "affectFactionlessPawns", false);
+            Scribe_Values.Look(ref MinimumTeleportDistanceTiles, "minimumTeleportDistanceTiles", 5f);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+                MinimumTeleportDistanceTiles = Mathf.Clamp(MinimumTeleportDistanceTiles, 1f, 100f);
         }
     }
 
@@ -225,8 +253,6 @@ namespace Lilly.InstantWorkSupply
     [HarmonyPatch]
     internal static class Pawn_PathFollower_PatherTick_Patch
     {
-        private const int MinimumTeleportDistanceSquared = 25;
-
         private static MethodBase TargetMethod()
         {
             return AccessTools.Method(typeof(Pawn_PathFollower), "PatherTick");
@@ -248,7 +274,10 @@ namespace Lilly.InstantWorkSupply
             if (!destination.IsValid || !destination.InBounds(map))
                 return true;
 
-            if (destination.DistanceToSquared(pawn.Position) < MinimumTeleportDistanceSquared)
+            float minimumDistance = InstantWorkSupplyMod.CurrentSettings != null
+                ? InstantWorkSupplyMod.CurrentSettings.MinimumTeleportDistanceTiles
+                : 5f;
+            if (destination.DistanceToSquared(pawn.Position) < minimumDistance * minimumDistance)
                 return true;
 
             pawn.Position = destination;

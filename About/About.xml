@@ -16,7 +16,7 @@ Super Blink은 바닐라 작업·예약·물건 집기 방식을 유지하면서
 [사용 방법 및 설정]
 1. 옵션 > 모드 설정 > **Super Blink**를 엽니다.
 2. 플레이어 세력 Pawn, 다른 세력 Pawn, 소속 세력이 없는 Pawn에 대한 적용 여부를 각각 선택합니다. 기본값은 플레이어 세력만 켜져 있고 나머지는 꺼져 있습니다.
-3. 설정을 저장하면 이후 작업 이동과 5칸 이상인 바닐라 경로에서 자동으로 적용됩니다. 일반적인 작업·운반 명령을 평소처럼 지정하면 됩니다.
+3. 설정을 저장하면 이후 작업 이동과 설정한 최소 거리 이상인 바닐라 경로에서 자동으로 적용됩니다. 최소 거리는 기본 5칸이며 모드 옵션에서 1~100칸으로 조정할 수 있습니다. 일반적인 작업·운반 명령을 평소처럼 지정하면 됩니다.
 
 [적용 범위 및 주의]
 물건 선택, 예약, 도달 가능성 검사와 집기·재료 배치는 바닐라가 수행합니다. 금지된 물건이나 다른 Pawn이 예약한 물건은 가져오지 않습니다. 순간이동으로 이동 시간이 사라지므로 이동 중 발생하는 일부 상호작용이나 이동 이벤트가 생략될 수 있으며, Pawn_PathFollower를 사용하지 않는 별도 이동 시스템은 대상이 아닙니다. Harmony가 필요합니다.
@@ -27,7 +27,7 @@ Super Blink preserves vanilla work, reservation, and item-pickup logic while rep
 [How to use and configure]
 1. Open **Options > Mod Settings > Super Blink**.
 2. Choose whether the effect applies to player-faction pawns, pawns from other factions, and pawns with no faction. By default, only player-faction pawns are enabled.
-3. Save the settings. The effect is then applied automatically to eligible job travel and vanilla paths of at least five cells. Continue assigning normal work and hauling orders.
+3. Save the settings. The effect is then applied automatically to eligible job travel and vanilla paths that meet the configured minimum distance. The default is five cells; the value can be adjusted from one to 100 cells in Mod Settings. Continue assigning normal work and hauling orders.
 
 [Scope and cautions]
 Vanilla still selects and reserves items, checks reachability, picks them up, and places materials. Forbidden items and items reserved by another pawn are not taken. Teleporting removes travel time and may skip some movement-related interactions or events. Movement systems that do not use Pawn_PathFollower are not affected. Harmony is required.
@@ -44,5 +44,5 @@ https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly#readme
 Copyright holder: Copyright (C) 2026 Lilly
 License: GNU General Public License v3.0 only (GPL-3.0-only)
 Full license text: https://github.com/RimWorldLilly/Instant-Work-Supply-By-Lilly/blob/main/LICENSE</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.33</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.36</modVersion>
 </ModMetaData>
